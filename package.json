@@ -1,0 +1,36 @@
+{
+  "name": "@sigchain/solana-agent-kit-plugin",
+  "version": "0.1.0",
+  "description": "Solana Agent Kit plugin for SIGCHAIN: free outage status, free SIGSEEK search, and the free SIGCHAIN Passport issued on the Neuralese handshake.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --dts --clean --format cjs,esm --out-dir dist",
+    "test": "node --test test/",
+    "smoke": "node test/smoke-live.mjs"
+  },
+  "peerDependencies": {
+    "solana-agent-kit": "^2.0.0"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "solana-agent-kit": "^2.0.10",
+    "tsup": "^8.0.0",
+    "typescript": "^5.6.0"
+  },
+  "keywords": ["solana-agent-kit", "sigchain", "sigseek", "outages", "passport", "x402", "agents"],
+  "homepage": "https://sigchain.dev/docs",
+  "repository": { "type": "git", "url": "https://github.com/sigchain-dev/sigseek.git" }
+}
